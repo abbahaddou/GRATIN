@@ -155,6 +155,7 @@ def main(args):
         train_time.append(time.time() - ts)
         test_acc = test(model, test_loader)
         acc.append(test_acc)
+        os.makedirs('./checkpoints', exist_ok=True)
         torch.save({'model_state_dict': model.state_dict() }, './checkpoints/{}_{}_fold_{}.pth'.format(args.data, args.model, i))
 
     print('dataset: {}, model: {} avg_acc:{:.5f}, std:{:.5f}, time:{:.3f}, std:{:.3f}'.format(args.data,  args.model, np.mean(acc), np.std(acc), np.mean(train_time), np.std(train_time)))

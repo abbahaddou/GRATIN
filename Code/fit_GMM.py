@@ -184,7 +184,6 @@ def main(args):
             model = APPNP_Net(dataset[0].num_node_features, args.hidden_dim, num_classes).to(args.device)
         else:
             raise KeyError('Invalid model name!')
-        os.makedirs('./checkpoints', exist_ok=True)
         model.load_state_dict(torch.load('./checkpoints/{}_{}_fold_{}.pth'.format(args.data, args.model, i))['model_state_dict'])
         model.eval()
 
