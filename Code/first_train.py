@@ -21,7 +21,7 @@ warnings.filterwarnings("ignore")
 
 parser = argparse.ArgumentParser()
 ## Training parameters
-parser.add_argument("--data", type=str, default='NCI1', choices= 'IMDB-BINARY|IMDB-MULTI|PROTEINS|MUTAG|PTC_MR|MSRC_9|FIRSTMM_DB|DD|REDDIT-BINARY|SYNTHETIC|NCI1'.split('|')) 
+parser.add_argument("--data", type=str, default='NCI1', choices= 'IMDB-BINARY|IMDB-MULTI|PROTEINS|MUTAG|PTC_MR|MSRC_9|FIRSTMM_DB|DD|REDDIT-BINARY|SYNTHETIC|NCI1'.split('|'))
 parser.add_argument("--model", type=str, default='GCN', choices= 'GCN|GIN|APPNP'.split('|'))
 parser.add_argument("--epochs", type=int, default=300)
 parser.add_argument("--batch", type=int, default=256)
