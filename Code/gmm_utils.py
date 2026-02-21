@@ -5,7 +5,7 @@ import numpy as np
 from tqdm import tqdm
 import matplotlib.pyplot as plt
 from utils import draw_graph, get_class_label
-from geomix_utils import lgw, proj_graph
+# from geomix_utils import lgw, proj_graph
 import torch.nn.functional as F
 from sklearn.mixture import GaussianMixture
 import sys

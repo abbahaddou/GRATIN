@@ -86,8 +86,8 @@ class Pooling_Net(torch.nn.Module):
 parser = argparse.ArgumentParser()
 
 ## Training parameters
-parser.add_argument("--data", type=str, default='MUTAG', choices= 'IMDB-BINARY|IMDB-MULTI|PROTEINS|MUTAG|PTC_MR|MSRC_9|FIRSTMM_DB|DD|REDDIT-BINARY|SYNTHETIC|NCI1')
-parser.add_argument("--model", type=str, default='GCN', choices= 'GCN|GIN|APPNP')
+parser.add_argument("--data", type=str, default='MUTAG', choices= 'IMDB-BINARY|IMDB-MULTI|PROTEINS|MUTAG|PTC_MR|MSRC_9|FIRSTMM_DB|DD|REDDIT-BINARY|SYNTHETIC|NCI1'.split('|'))
+parser.add_argument("--model", type=str, default='GCN', choices= 'GCN|GIN|APPNP'.split('|'))
 parser.add_argument("--epochs", type=int, default=300)
 parser.add_argument("--batch", type=int, default=256)
 parser.add_argument("--hidden_dim", type=int, default=32)
@@ -184,6 +184,7 @@ def main(args):
             model = APPNP_Net(dataset[0].num_node_features, args.hidden_dim, num_classes).to(args.device)
         else:
             raise KeyError('Invalid model name!')
+        os.makedirs('./checkpoints', exist_ok=True)
         model.load_state_dict(torch.load('./checkpoints/{}_{}_fold_{}.pth'.format(args.data, args.model, i))['model_state_dict'])
         model.eval()
 
